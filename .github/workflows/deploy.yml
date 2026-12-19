@@ -7,12 +7,13 @@ on:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-latest
+    runs-on: worker
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup PHP
+        if: ${{ runner.environment != 'self-hosted' }}
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
